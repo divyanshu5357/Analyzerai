@@ -1,6 +1,23 @@
 import axios from 'axios';
 
-const API_BASE = 'http://127.0.0.1:8000/api';
+let apiBaseUrl = import.meta.env.VITE_API_URL;
+
+if (!apiBaseUrl) {
+  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    apiBaseUrl = 'https://collegeanalyzer.onrender.com';
+  } else {
+    apiBaseUrl = 'http://127.0.0.1:8000';
+  }
+}
+
+if (apiBaseUrl.endsWith('/')) {
+  apiBaseUrl = apiBaseUrl.slice(0, -1);
+}
+if (!apiBaseUrl.endsWith('/api')) {
+  apiBaseUrl = `${apiBaseUrl}/api`;
+}
+
+const API_BASE = apiBaseUrl;
 
 export const uploadDataset = async (file) => {
   const formData = new FormData();
