@@ -2,8 +2,16 @@ import axios from 'axios';
 
 let apiBaseUrl = import.meta.env.VITE_API_URL;
 
-if (!apiBaseUrl) {
-  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+const isLocalAddress = (url) => {
+  return url && (url.includes('localhost') || url.includes('127.0.0.1'));
+};
+
+const isRemoteClient = typeof window !== 'undefined' && 
+                       window.location.hostname !== 'localhost' && 
+                       window.location.hostname !== '127.0.0.1';
+
+if (!apiBaseUrl || (isRemoteClient && isLocalAddress(apiBaseUrl))) {
+  if (isRemoteClient) {
     apiBaseUrl = 'https://collegeanalyzer.onrender.com';
   } else {
     apiBaseUrl = 'http://127.0.0.1:8000';
