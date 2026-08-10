@@ -18,4 +18,5 @@ def process_uploaded_file(file_path: str, original_filename: str) -> dict:
     schema_info = infer_column_types(sample_df, meta["row_count"])
     
     meta["schema"] = schema_info
+    db_manager.update_metadata(dataset_id, meta)
     return meta

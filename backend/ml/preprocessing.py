@@ -26,7 +26,8 @@ def prepare_ml_dataset(dataset_id: str, target_col: str, max_rows: int = 50000) 
         feature_cols.append(c)
         
     # Sample up to max_rows safely for fast model training
-    df = db_manager.query(f"SELECT {', '.join([f'\"{c}\"' for c in feature_cols + [target_col]])} FROM {table_name} USING SAMPLE {max_rows}")
+    select_cols = ', '.join([f'"{c}"' for c in feature_cols + [target_col]])
+    df = db_manager.query(f"SELECT {select_cols} FROM {table_name} USING SAMPLE {max_rows}")
     df = df.dropna(subset=[target_col]).copy()
     
     encoders = {}
